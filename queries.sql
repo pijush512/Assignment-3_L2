@@ -1,3 +1,4 @@
+-- Query 1
 select
   bookings.id as booking_id,
   users.name as attendee_name,
@@ -11,7 +12,7 @@ join users on bookings.attendee_id = users.id
 join events on bookings.event_id = events.id
 order by bookings.id;
 
-
+-- Query 2
 select id as event_id, title, category
 from events
 where not exists (
@@ -21,7 +22,7 @@ where not exists (
 )
 order by id;
 
-
+-- Query 3
 select 
 id as event_id, 
 title, available_seats, price
@@ -31,7 +32,7 @@ where category = 'tech'
   and date >= timestamptz '2027-02-01 09:00:00+06'
 order by date, id;
 
-
+-- Query 4
 select
   events.id as event_id,
   events.title,
